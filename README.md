@@ -1,2 +1,3 @@
-# siempre-en-el-recuerdo
-Para subir una app
+# Siempre en el recuerdo
+
+App accesible para iPhone para guardar recuerdos con foto y texto.
