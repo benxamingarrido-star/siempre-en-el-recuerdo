@@ -1,0 +1,28 @@
+name: Compilar iOS
+on:
+  push:
+  workflow_dispatch:
+jobs:
+  build:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Restaurar icono
+        run: base64 -D -i SiempreEnElRecuerdo/Sources/Assets.xcassets/AppIcon.appiconset/AppIcon.png.base64 -o SiempreEnElRecuerdo/Sources/Assets.xcassets/AppIcon.appiconset/AppIcon.png
+      - name: Mostrar Xcode
+        run: xcodebuild -version
+      - name: Compilar para simulador iPhone sin firma
+        run: |
+          xcodebuild \
+            -project SiempreEnElRecuerdo/SiempreEnElRecuerdo.xcodeproj \
+            -target SiempreEnElRecuerdo \
+            -configuration Debug \
+            -sdk iphonesimulator \
+            -derivedDataPath build/DerivedData \
+            CODE_SIGNING_ALLOWED=NO \
+            build
+      - name: Guardar app de simulador
+        uses: actions/upload-artifact@v4
+        with:
+          name: SiempreEnElRecuerdo-simulador
+          path: build/DerivedData/Build/Products/Debug-iphonesimulator/*.app
