@@ -1,0 +1,43 @@
+# Borrador preparado el 2026-12-18 para «Siempre en el recuerdo».
+# Va en la raíz del repositorio benxamingarrido-star/siempre-en-el-recuerdo.
+# Antes de la primera compilación firmada hace falta, con la membresía Apple activa:
+# 1. Crear la ficha de la app en App Store Connect
+#    (bundle ID org.benxamin.siempreenelrecuerdo, SKU siempre-en-el-recuerdo-ios-001).
+# 2. Crear una clave API de App Store Connect con acceso App Manager.
+# 3. Guardarla en Codemagic como integración con el nombre exacto: codemagic
+#    La clave .p8 no va en el repositorio ni en el chat.
+workflows:
+  ios-testflight:
+    name: Siempre en el recuerdo a TestFlight
+    max_build_duration: 60
+    instance_type: mac_mini_m2
+    integrations:
+      app_store_connect: codemagic
+    environment:
+      ios_signing:
+        distribution_type: app_store
+        bundle_identifier: org.benxamin.siempreenelrecuerdo
+      vars:
+        XCODE_PROJECT: "SiempreEnElRecuerdo/SiempreEnElRecuerdo.xcodeproj"
+        XCODE_SCHEME: "SiempreEnElRecuerdo"
+      xcode: latest
+    scripts:
+      - name: Restaurar icono
+        script: |
+          base64 -D -i SiempreEnElRecuerdo/Sources/Assets.xcassets/AppIcon.appiconset/AppIcon.png.base64 \
+            -o SiempreEnElRecuerdo/Sources/Assets.xcassets/AppIcon.appiconset/AppIcon.png
+      - name: Configurar firma en el proyecto
+        script: xcode-project use-profiles
+      - name: Compilar IPA para distribución
+        script: |
+          xcode-project build-ipa \
+            --project "$CM_BUILD_DIR/$XCODE_PROJECT" \
+            --scheme "$XCODE_SCHEME"
+    artifacts:
+      - build/ios/ipa/*.ipa
+      - /tmp/xcodebuild_logs/*.log
+    publishing:
+      app_store_connect:
+        auth: integration
+        submit_to_testflight: false
+        submit_to_app_store: false
