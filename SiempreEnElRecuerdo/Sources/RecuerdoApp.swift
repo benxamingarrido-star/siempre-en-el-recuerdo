@@ -34,8 +34,11 @@ struct JSONFile: FileDocument {
 @MainActor final class Archive: ObservableObject {
     @Published var records: [Recuerdo] = []
     @Published var message = ""
+    @Published var cloudStatus = "Comprobando iCloud…"
     private var loadFailed = false
     private let url = URL.documentsDirectory.appending(path: "recuerdos.json")
+    private let cloudContainerID = "iCloud.org.benxamin.siempreenelrecuerdo"
+    private let cloudFileName = "mis-recuerdos-icloud.json"
     init() {
         if FileManager.default.fileExists(atPath: url.path) {
             do { records = try JSONDecoder().decode([Recuerdo].self, from: Data(contentsOf: url)) }
@@ -53,10 +56,84 @@ struct JSONFile: FileDocument {
     func save(_ record: Recuerdo) async throws {
         try commit(records.filter { $0.id != record.id } + [record])
         await schedule(record)
+        await backupToCloud()
     }
     func delete(_ record: Recuerdo) throws {
         try commit(records.filter { $0.id != record.id })
         UNUserNotificationCenter.current().removePendingNotificationRequests(withIdentifiers: [record.id.uuidString])
+        Task { await backupToCloud() }
+    }
+    private func cloudBackupURL() async -> URL? {
+        let containerID = cloudContainerID
+        let fileName = cloudFileName
+        return await Task.detached(priority: .utility) {
+            guard FileManager.default.ubiquityIdentityToken != nil,
+                  let container = FileManager.default.url(forUbiquityContainerIdentifier: containerID) else { return nil }
+            return container.appending(path: "Documents").appending(path: fileName)
+        }.value
+    }
+    func checkCloud() async {
+        if await cloudBackupURL() != nil {
+            cloudStatus = "iCloud está disponible. La copia se guarda automáticamente al cambiar un recuerdo."
+        } else {
+            cloudStatus = "iCloud no está disponible en este iPhone. Inicia sesión en iCloud y activa iCloud Drive para guardar la copia allí; mientras tanto, tus recuerdos siguen guardados en el iPhone."
+        }
+    }
+    func backupToCloud(manual: Bool = false) async {
+        guard !records.isEmpty else {
+            if manual { message = "Todavía no hay recuerdos para guardar en iCloud." }
+            return
+        }
+        guard let destination = await cloudBackupURL() else {
+            cloudStatus = "iCloud no está disponible en este iPhone. Tus recuerdos siguen guardados en el iPhone."
+            if manual { message = cloudStatus }
+            return
+        }
+        do {
+            let bytes = try JSONEncoder().encode(Backup(records: records))
+            try await Task.detached(priority: .utility) {
+                try FileManager.default.createDirectory(at: destination.deletingLastPathComponent(), withIntermediateDirectories: true)
+                var coordinationError: NSError?
+                var writeError: Error?
+                NSFileCoordinator().coordinate(writingItemAt: destination, options: .forReplacing, error: &coordinationError) { coordinatedURL in
+                    do { try bytes.write(to: coordinatedURL, options: [.atomic]) } catch { writeError = error }
+                }
+                if let coordinationError { throw coordinationError }
+                if let writeError { throw writeError }
+            }.value
+            cloudStatus = "Copia guardada en iCloud el \(Date().formatted(date: .abbreviated, time: .shortened))."
+            if manual { message = "Copia guardada en iCloud." }
+        } catch {
+            cloudStatus = "No se pudo guardar la copia en iCloud. Tus recuerdos siguen guardados en el iPhone."
+            if manual { message = cloudStatus }
+        }
+    }
+    func cloudBackupData() async throws -> Data {
+        guard let source = await cloudBackupURL() else {
+            throw NSError(domain: "SiempreEnElRecuerdo", code: 1, userInfo: [NSLocalizedDescriptionKey: "iCloud no está disponible en este iPhone."])
+        }
+        return try await Task.detached(priority: .utility) {
+            guard FileManager.default.fileExists(atPath: source.path) else {
+                throw NSError(domain: "SiempreEnElRecuerdo", code: 2, userInfo: [NSLocalizedDescriptionKey: "Todavía no hay una copia guardada en iCloud."])
+            }
+            if FileManager.default.isUbiquitousItem(at: source) {
+                let values = try source.resourceValues(forKeys: [.ubiquitousItemDownloadingStatusKey])
+                if values.ubiquitousItemDownloadingStatus != .current {
+                    try FileManager.default.startDownloadingUbiquitousItem(at: source)
+                    throw NSError(domain: "SiempreEnElRecuerdo", code: 3, userInfo: [NSLocalizedDescriptionKey: "La copia de iCloud se está descargando. Espera unos segundos y vuelve a intentarlo."])
+                }
+            }
+            var coordinationError: NSError?
+            var readError: Error?
+            var data = Data()
+            NSFileCoordinator().coordinate(readingItemAt: source, options: [], error: &coordinationError) { coordinatedURL in
+                do { data = try Data(contentsOf: coordinatedURL) } catch { readError = error }
+            }
+            if let coordinationError { throw coordinationError }
+            if let readError { throw readError }
+            guard data.count <= 100 * 1024 * 1024 else { throw CocoaError(.fileReadTooLarge) }
+            return data
+        }.value
     }
     func schedule(_ record: Recuerdo) async {
         let center = UNUserNotificationCenter.current()
@@ -90,6 +167,7 @@ struct JSONFile: FileDocument {
         let ids = Set(decoded.map(\.id))
         try commit(records.filter { !ids.contains($0.id) } + decoded, recovering: true)
         for record in decoded { await schedule(record) }
+        await backupToCloud()
     }
 }
 struct WebBackup: Decodable { var version: Int; var records: [WebRecord] }
@@ -133,16 +211,34 @@ struct ContentView: View {
                         .accessibilityAction(named: Text("Editar")) { editor = record }
                         .accessibilityAction(named: Text("Eliminar")) { deleting = record }
                 }
-                NavigationLink("Ajustes y copias de seguridad") { Form { Section("Copias de seguridad") {
-                    Text("Los recuerdos se guardan en este iPhone. Exporta una copia antes de borrar la aplicación o cambiar de móvil. No hay sincronización propia con la web.")
+                NavigationLink("Ajustes y copias de seguridad") { Form {
+                    Section("Copia en iCloud") {
+                        Text("Al guardar o cambiar un recuerdo, la app guarda también una copia en tu iCloud, en la carpeta de Siempre en el recuerdo. Solo tú puedes acceder a tu iCloud.")
+                        Text(archive.cloudStatus)
+                        Button("Guardar copia en iCloud ahora") { Task { await archive.backupToCloud(manual: true) } }
+                        Button("Restaurar copia de iCloud") {
+                            Task {
+                                do { pendingImport = try await archive.cloudBackupData() }
+                                catch { archive.message = error.localizedDescription }
+                            }
+                        }
+                    }
+                    Section("Copias de seguridad") {
+                    Text("Los recuerdos se guardan en este iPhone y, si iCloud está disponible, también se guarda una copia en tu iCloud. No hay sincronización propia con la web.")
                     Button("Exportar copia") {
                         do { file = JSONFile(data: try JSONEncoder().encode(Backup(records: archive.records))); exporting = true }
                         catch { archive.message = error.localizedDescription }
                     }
                     Button("Restaurar copia nativa o de la web") { importing = true }
-                } }.navigationTitle("Ajustes") }
+                } }.navigationTitle("Ajustes")
+                .confirmationDialog("¿Restaurar la copia? Los recuerdos con el mismo identificador se actualizarán; los demás se conservarán.", isPresented: Binding(get: { pendingImport != nil }, set: { if !$0 { pendingImport = nil } }), titleVisibility: .visible) {
+                    Button("Restaurar") {
+                        if let bytes = pendingImport { Task { do { try await archive.restore(bytes); if archive.message.isEmpty { archive.message = "Copia restaurada." } } catch { archive.message = "Copia no válida o almacenamiento no disponible." } } }; pendingImport = nil
+                    }
+                } }
             }
             .navigationTitle("Siempre en el recuerdo")
+            .task { await archive.checkCloud(); await archive.backupToCloud() }
             .searchable(text: $search, prompt: "Buscar una persona")
             .sheet(item: $editor) { record in EditorView(record: record).environmentObject(archive) }
             .confirmationDialog("¿Eliminar el recuerdo de \(deleting?.name ?? "")?", isPresented: Binding(get: { deleting != nil }, set: { if !$0 { deleting = nil } }), titleVisibility: .visible) {
