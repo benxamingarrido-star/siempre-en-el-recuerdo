@@ -72,10 +72,10 @@ enum L10n {
         "saveCloudNow": ["Guardar copia en iCloud ahora", "Gardar copia en iCloud agora", "Desa la còpia a l'iCloud ara", "Gorde iCloud kopia orain"],
         "restoreCloud": ["Restaurar copia de iCloud", "Restaurar copia de iCloud", "Restaura la còpia de l'iCloud", "Leheneratu iCloud kopia"],
         "backups": ["Copias de seguridad", "Copias de seguridade", "Còpies de seguretat", "Segurtasun-kopiak"],
-        "backupsExplain": ["Los recuerdos se guardan en este iPhone y, si iCloud está disponible, también se guarda una copia en tu iCloud. No hay sincronización propia con la web. La copia exportada en JSON no incluye los vídeos ni los audios de aviso; esos se copian a tu iCloud.",
-                           "Os recordos gárdanse neste iPhone e, se iCloud está dispoñible, tamén se garda unha copia no teu iCloud. Non hai sincronización propia coa web. A copia exportada en JSON non inclúe os vídeos nin os audios de aviso; eses cópianse ao teu iCloud.",
-                           "Els records es desen en aquest iPhone i, si l'iCloud està disponible, també es desa una còpia al teu iCloud. No hi ha sincronització pròpia amb el web. La còpia exportada en JSON no inclou els vídeos ni els àudios d'avís; aquests es copien al teu iCloud.",
-                           "Oroitzapenak iPhone honetan gordetzen dira eta, iCloud erabilgarri badago, kopia bat gordetzen da zure iClouden ere. Ez dago webarekin sinkronizazio propiorik. JSON esportatutako kopiatan ez daude bideoak ez abisu-audioak; horiek zure iCloudera kopiatzen dira."],
+        "backupsExplain": ["Los recuerdos se guardan en este iPhone y, si iCloud está disponible, también se guarda una copia en tu iCloud. No hay sincronización propia con la web. La copia exportada en JSON no incluye los vídeos; esos se copian a tu iCloud.",
+                           "Os recordos gárdanse neste iPhone e, se iCloud está dispoñible, tamén se garda unha copia no teu iCloud. Non hai sincronización propia coa web. A copia exportada en JSON non inclúe os vídeos; eses cópianse ao teu iCloud.",
+                           "Els records es desen en aquest iPhone i, si l'iCloud està disponible, també es desa una còpia al teu iCloud. No hi ha sincronització pròpia amb el web. La còpia exportada en JSON no inclou els vídeos; aquests es copien al teu iCloud.",
+                           "Oroitzapenak iPhone honetan gordetzen dira eta, iCloud erabilgarri badago, kopia bat gordetzen da zure iClouden ere. Ez dago webarekin sinkronizazio propiorik. JSON esportatutako kopiatan ez daude bideoak; horiek zure iCloudera kopiatzen dira."],
         "exportCopy": ["Exportar copia", "Exportar copia", "Exporta la còpia", "Esportatu kopia"],
         "restoreCopy": ["Restaurar copia nativa o de la web", "Restaurar copia nativa ou da web", "Restaura la còpia nativa o del web", "Leheneratu kopia natiboa edo webekoa"],
         "restoreQuestion": ["¿Restaurar la copia? Los recuerdos con el mismo identificador se actualizarán; los demás se conservarán.",
@@ -183,28 +183,6 @@ enum L10n {
                      "O 29 de febreiro avísase unicamente en anos bisestos. Require permiso de notificacións.",
                      "El 29 de febrer s'avisa únicament en anys de traspàs. Requereix permís de notificacions.",
                      "Otsailaren 29an bisurteetan bakarrik abisatzen da. Jakinarazpen-baimena behar du."],
-        "reminderSound": ["Sonido del aviso (opcional)", "Son do aviso (opcional)", "So de l'avís (opcional)", "Abisuaren soinua (aukerakoa)"],
-        "reminderSoundExplain": ["Elige el audio que sonará con el aviso: grábalo aquí o selecciónalo de Archivos. iOS permite un máximo de 30 segundos; si el audio es más largo, se usará solo el principio.",
-                                 "Escolle o audio que soará co aviso: grábaoo aquí ou selecciónao de Arquivos. iOS permite un máximo de 30 segundos; se o audio é máis longo, usarase só o principio.",
-                                 "Tria l'àudio que sonarà amb l'avís: grava'l aquí o selecciona'l de Fitxers. L'iOS permet un màxim de 30 segons; si l'àudio és més llarg, se'n farà servir només el principi.",
-                                 "Aukeratu abisuarekin entzungo den audioa: grabatu hemen edo hautatu Fitxategiak aplikaziotik. iOSek gehienez 30 segundo onartzen ditu; audioa luzeagoa bada, hasiera bakarrik erabiliko da."],
-        "defaultSound": ["Sonido por defecto", "Son por defecto", "So per defecte", "Soinu lehenetsia"],
-        "customSound": ["Audio propio elegido para el aviso.", "Audio propio elixido para o aviso.", "Àudio propi triat per a l'avís.", "Abisurako aukeratutako audio propioa."],
-        "recordAudio": ["Grabar audio ahora", "Grabar audio agora", "Grava l'àudio ara", "Grabatu audioa orain"],
-        "stopRecording": ["Detener grabación", "Deter grabación", "Atura l'enregistrament", "Gelditu grabaketa"],
-        "recordingSeconds": ["Grabando… %d segundos de 30 como máximo.", "Grabando… %d segundos de 30 como máximo.", "Enregistrant… %d segons de 30 com a màxim.", "Grabatzen… %d segundo, gehienez 30."],
-        "pickAudioFile": ["Seleccionar audio de Archivos", "Seleccionar audio de Arquivos", "Selecciona un àudio de Fitxers", "Aukeratu audioa Fitxategiak aplikaziotik"],
-        "previewSound": ["Escuchar el audio del aviso", "Escoitar o audio do aviso", "Escolta l'àudio de l'avís", "Entzun abisuaren audioa"],
-        "stopPreview": ["Detener la escucha", "Deter a escoita", "Atura l'escolta", "Gelditu entzutea"],
-        "removeSound": ["Quitar audio y usar el sonido por defecto", "Quitar audio e usar o son por defecto", "Treu l'àudio i fes servir el so per defecte", "Kendu audioa eta erabili soinu lehenetsia"],
-        "micDenied": ["No hay permiso de micrófono. Actívalo en Ajustes, en Siempre en el recuerdo, para grabar el audio del aviso.",
-                      "Non hai permiso de micrófono. Actívao en Axustes, en Sempre no recordo, para grabar o audio do aviso.",
-                      "No hi ha permís de micròfon. Activa'l a Configuració, a Sempre en el record, per gravar l'àudio de l'avís.",
-                      "Ez dago mikrofono-baimenik. Aktibatu Ezarpenetan, Beti oroimenean atalean, abisuaren audioa grabatzeko."],
-        "audioFailed": ["No se pudo preparar el audio. Prueba con otro archivo o grábalo de nuevo.",
-                        "Non se puido preparar o audio. Proba con outro arquivo ou grábaoo de novo.",
-                        "No s'ha pogut preparar l'àudio. Prova amb un altre fitxer o grava'l de nou.",
-                        "Ezin izan da audioa prestatu. Probatu beste fitxategi batekin edo grabatu berriro."],
         "saveMemory": ["Guardar recuerdo", "Gardar recordo", "Desa el record", "Gorde oroitzapena"],
         "cancel": ["Cancelar", "Cancelar", "Cancel·la", "Utzi"],
         "saving": ["Guardando", "Gardando", "Desant", "Gordetzen"],
@@ -218,7 +196,6 @@ enum L10n {
         "photoLabel": ["Fotografía del recordatorio de %@", "Fotografía do recordatorio de %@", "Fotografia del recordatori de %@", "%@ren oroitzapen-argazkia"],
         "reminderAt": ["Aviso solicitado a las %@", "Aviso solicitado ás %@", "Avís sol·licitat a les %@", "Abisua eskatuta: %@"],
         "noReminder": ["Sin aviso anual", "Sen aviso anual", "Sense avís anual", "Urteroko abisurik gabe"],
-        "customSoundDetail": ["Con audio propio para el aviso.", "Con audio propio para o aviso.", "Amb àudio propi per a l'avís.", "Abisurako audio propioarekin."],
     ]
 }
 
@@ -240,7 +217,7 @@ struct Recuerdo: Identifiable, Codable {
     var cardText: String? = nil
     /// Nombre del archivo de vídeo en Documents/Videos (y copia en iCloud). Opcional: compatibilidad con copias anteriores.
     var videoFileName: String? = nil
-    /// Nombre del audio de aviso en Library/Sounds. Opcional: compatibilidad con copias anteriores.
+    /// Campo heredado de una prueba de audio de aviso, ya sin uso. Se mantiene opcional para no romper datos guardados.
     var reminderSoundFileName: String? = nil
     var nextAnniversary: Date {
         let calendar = Calendar.current
@@ -272,7 +249,7 @@ struct PickedMovie: Transferable {
     }
 }
 
-// MARK: - Archivos de vídeo y de sonido de aviso
+// MARK: - Archivos de vídeo
 
 enum MediaFiles {
     static var videosDirectory: URL {
@@ -280,21 +257,10 @@ enum MediaFiles {
         try? FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
         return dir
     }
-    static var soundsDirectory: URL {
-        let library = FileManager.default.urls(for: .libraryDirectory, in: .userDomainMask).first ?? URL.documentsDirectory
-        let dir = library.appending(path: "Sounds")
-        try? FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
-        return dir
-    }
     static func videoURL(fileName: String) -> URL { videosDirectory.appending(path: fileName) }
-    static func soundURL(fileName: String) -> URL { soundsDirectory.appending(path: fileName) }
     static func removeVideo(fileName: String?) {
         guard let fileName else { return }
         try? FileManager.default.removeItem(at: videoURL(fileName: fileName))
-    }
-    static func removeSound(fileName: String?) {
-        guard let fileName else { return }
-        try? FileManager.default.removeItem(at: soundURL(fileName: fileName))
     }
     /// Copia un vídeo (de Fotos, cámara o temporal) a Documents/Videos con nombre estable del recuerdo.
     static func storeVideo(from source: URL, recordID: UUID) throws -> String {
@@ -304,66 +270,6 @@ enum MediaFiles {
         if source.standardizedFileURL != destination.standardizedFileURL {
             try? FileManager.default.removeItem(at: destination)
             try FileManager.default.copyItem(at: source, to: destination)
-        }
-        return fileName
-    }
-    /// Convierte cualquier audio a .caf (PCM) de máximo 30 segundos en Library/Sounds,
-    /// formato y duración que iOS acepta como sonido de notificación local.
-    static func storeNotificationSound(from source: URL) throws -> String {
-        let input = try AVAudioFile(forReading: source)
-        let inputFormat = input.processingFormat
-        let channels = min(AVAudioChannelCount(2), inputFormat.channelCount)
-        guard let outputFormat = AVAudioFormat(commonFormat: .pcmFormatInt16, sampleRate: inputFormat.sampleRate, channels: channels, interleaved: true),
-              let converter = AVAudioConverter(from: inputFormat, to: outputFormat) else {
-            throw CocoaError(.fileReadCorruptFile)
-        }
-        let fileName = "aviso-\(UUID().uuidString).caf"
-        let destination = soundURL(fileName: fileName)
-        let settings: [String: Any] = [
-            AVFormatIDKey: Int(kAudioFormatLinearPCM),
-            AVSampleRateKey: inputFormat.sampleRate,
-            AVNumberOfChannelsKey: Int(channels),
-            AVLinearPCMBitDepthKey: 16,
-            AVLinearPCMIsFloatKey: false,
-            AVLinearPCMIsBigEndianKey: false,
-            AVLinearPCMIsNonInterleaved: false
-        ]
-        let output = try AVAudioFile(forWriting: destination, settings: settings, commonFormat: .pcmFormatInt16, interleaved: true)
-        let maxFrames = AVAudioFrameCount(inputFormat.sampleRate * 30)
-        var written: AVAudioFrameCount = 0
-        var inputExhausted = false
-        while written < maxFrames && !inputExhausted {
-            let chunk = min(AVAudioFrameCount(8192), maxFrames - written)
-            guard let outBuffer = AVAudioPCMBuffer(pcmFormat: outputFormat, frameCapacity: chunk) else { break }
-            var conversionError: NSError?
-            let status = converter.convert(to: outBuffer, error: &conversionError) { _, outStatus in
-                guard let inBuffer = AVAudioPCMBuffer(pcmFormat: inputFormat, frameCapacity: 8192) else {
-                    outStatus.pointee = .endOfStream
-                    return nil
-                }
-                do {
-                    try input.read(into: inBuffer)
-                } catch {
-                    outStatus.pointee = .endOfStream
-                    return nil
-                }
-                if inBuffer.frameLength == 0 {
-                    outStatus.pointee = .endOfStream
-                    return nil
-                }
-                outStatus.pointee = .haveData
-                return inBuffer
-            }
-            if let conversionError { throw conversionError }
-            if outBuffer.frameLength > 0 {
-                try output.write(from: outBuffer)
-                written += outBuffer.frameLength
-            }
-            if status == .endOfStream || outBuffer.frameLength == 0 { inputExhausted = true }
-        }
-        guard written > 0 else {
-            try? FileManager.default.removeItem(at: destination)
-            throw CocoaError(.fileReadCorruptFile)
         }
         return fileName
     }
@@ -396,7 +302,6 @@ enum MediaFiles {
     func save(_ record: Recuerdo) async throws {
         if let old = records.first(where: { $0.id == record.id }) {
             if old.videoFileName != record.videoFileName { MediaFiles.removeVideo(fileName: old.videoFileName) }
-            if old.reminderSoundFileName != record.reminderSoundFileName { MediaFiles.removeSound(fileName: old.reminderSoundFileName) }
         }
         try commit(records.filter { $0.id != record.id } + [record])
         await schedule(record)
@@ -406,7 +311,6 @@ enum MediaFiles {
         try commit(records.filter { $0.id != record.id })
         UNUserNotificationCenter.current().removePendingNotificationRequests(withIdentifiers: [record.id.uuidString])
         MediaFiles.removeVideo(fileName: record.videoFileName)
-        MediaFiles.removeSound(fileName: record.reminderSoundFileName)
         Task { await backupToCloud() }
     }
     private func cloudDocumentsURL() async -> URL? {
@@ -537,12 +441,7 @@ enum MediaFiles {
             let content = UNMutableNotificationContent()
             content.title = L10n.t("appName")
             content.body = L10n.f("todayRemember", [record.name])
-            if let soundName = record.reminderSoundFileName,
-               FileManager.default.fileExists(atPath: MediaFiles.soundURL(fileName: soundName).path) {
-                content.sound = UNNotificationSound(named: UNNotificationSoundName(soundName))
-            } else {
-                content.sound = .default
-            }
+            content.sound = .default
             try await center.add(UNNotificationRequest(identifier: record.id.uuidString, content: content, trigger: UNCalendarNotificationTrigger(dateMatching: components, repeats: true)))
             message = L10n.f("reminderScheduled", [record.name])
         } catch { message = L10n.f("reminderFailed", [error.localizedDescription]) }
@@ -707,51 +606,6 @@ struct SettingsView: View {
     }
 }
 
-@MainActor final class AudioRecorder: ObservableObject {
-    @Published var isRecording = false
-    @Published var seconds = 0
-    private var recorder: AVAudioRecorder?
-    private var timer: Timer?
-    private var outputURL: URL?
-    func start() async throws {
-        let granted = await withCheckedContinuation { continuation in
-            AVAudioApplication.requestRecordPermission { allowed in continuation.resume(returning: allowed) }
-        }
-        guard granted else { throw NSError(domain: "SiempreEnElRecuerdo", code: 10, userInfo: [NSLocalizedDescriptionKey: tr("micDenied")]) }
-        let session = AVAudioSession.sharedInstance()
-        try session.setCategory(.playAndRecord, mode: .default, options: [.defaultToSpeaker])
-        try session.setActive(true)
-        let url = FileManager.default.temporaryDirectory.appending(path: "grabacion-\(UUID().uuidString).caf")
-        let settings: [String: Any] = [
-            AVFormatIDKey: Int(kAudioFormatAppleIMA4),
-            AVSampleRateKey: 44100,
-            AVNumberOfChannelsKey: 1
-        ]
-        let newRecorder = try AVAudioRecorder(url: url, settings: settings)
-        newRecorder.isMeteringEnabled = false
-        guard newRecorder.record(forDuration: 30) else { throw CocoaError(.fileWriteUnknown) }
-        recorder = newRecorder
-        outputURL = url
-        seconds = 0
-        isRecording = true
-        timer = Timer.scheduledTimer(withTimeInterval: 1, repeats: true) { [weak self] _ in
-            Task { @MainActor in
-                guard let self, self.isRecording else { return }
-                self.seconds += 1
-                if self.seconds >= 30 { _ = self.stop() }
-            }
-        }
-    }
-    /// Detiene y devuelve el archivo grabado, listo para convertir a sonido de aviso.
-    func stop() -> URL? {
-        timer?.invalidate(); timer = nil
-        recorder?.stop(); recorder = nil
-        isRecording = false
-        try? AVAudioSession.sharedInstance().setActive(false, options: .notifyOthersOnDeactivation)
-        return outputURL
-    }
-}
-
 struct EditorView: View {
     @EnvironmentObject var archive: Archive
     @Environment(\.dismiss) var dismiss
@@ -764,10 +618,6 @@ struct EditorView: View {
     @State private var time = Date()
     @State private var busy = false
     @State private var errorText = ""
-    @State private var importingAudio = false
-    @StateObject private var recorder = AudioRecorder()
-    @State private var previewPlayer: AVAudioPlayer?
-    @State private var isPreviewing = false
     var body: some View {
         NavigationStack {
             Form {
@@ -797,30 +647,6 @@ struct EditorView: View {
                     Toggle(tr("remindYearly"), isOn: $record.reminder)
                     if record.reminder {
                         DatePicker(tr("reminderTime"), selection: $time, displayedComponents: .hourAndMinute)
-                        Text(tr("reminderSound")).font(.headline)
-                        Text(tr("reminderSoundExplain"))
-                        if record.reminderSoundFileName != nil {
-                            Label(tr("customSound"), systemImage: "speaker.wave.2.fill")
-                            Button(isPreviewing ? tr("stopPreview") : tr("previewSound")) { togglePreview() }
-                            Button(tr("removeSound"), role: .destructive) {
-                                stopPreview()
-                                record.reminderSoundFileName = nil
-                            }
-                        } else {
-                            Label(tr("defaultSound"), systemImage: "bell")
-                        }
-                        if recorder.isRecording {
-                            Text(trf("recordingSeconds", recorder.seconds))
-                            Button(tr("stopRecording"), role: .destructive) { finishRecording() }
-                        } else {
-                            Button(tr("recordAudio")) {
-                                Task {
-                                    do { try await recorder.start() }
-                                    catch { errorText = error.localizedDescription }
-                                }
-                            }
-                        }
-                        Button(tr("pickAudioFile")) { importingAudio = true }
                     }
                     Text(tr("leapNote"))
                 }
@@ -831,8 +657,6 @@ struct EditorView: View {
                 ToolbarItem(placement: .confirmationAction) { Button(busy ? tr("saving") : tr("save")) {
                     record.hour = Calendar.current.component(.hour, from: time); record.minute = Calendar.current.component(.minute, from: time)
                     busy = true; record.name = record.name.trimmingCharacters(in: .whitespacesAndNewlines)
-                    stopPreview()
-                    if recorder.isRecording { _ = recorder.stop() }
                     Task { do { try await archive.save(record); dismiss() } catch { errorText = trf("couldNotSave", error.localizedDescription); busy = false } }
                 }.disabled(busy || record.name.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty) }
             }
@@ -868,40 +692,8 @@ struct EditorView: View {
                     busy = false
                 }
             }
-            .fileImporter(isPresented: $importingAudio, allowedContentTypes: [.audio]) { result in
-                do {
-                    let url = try result.get()
-                    let access = url.startAccessingSecurityScopedResource()
-                    defer { if access { url.stopAccessingSecurityScopedResource() } }
-                    record.reminderSoundFileName = try MediaFiles.storeNotificationSound(from: url)
-                } catch { errorText = tr("audioFailed") }
-            }
             .alert(tr("couldNotComplete"), isPresented: Binding(get: { !errorText.isEmpty }, set: { if !$0 { errorText = "" } })) { Button(tr("accept")) { errorText = "" } } message: { Text(errorText) }
         }.interactiveDismissDisabled(busy)
-    }
-    private func finishRecording() {
-        guard let url = recorder.stop() else { return }
-        do { record.reminderSoundFileName = try MediaFiles.storeNotificationSound(from: url) }
-        catch { errorText = tr("audioFailed") }
-    }
-    private func togglePreview() {
-        if isPreviewing { stopPreview(); return }
-        guard let name = record.reminderSoundFileName else { return }
-        do {
-            try AVAudioSession.sharedInstance().setCategory(.playback, mode: .default)
-            try AVAudioSession.sharedInstance().setActive(true)
-            previewPlayer = try AVAudioPlayer(contentsOf: MediaFiles.soundURL(fileName: name))
-            previewPlayer?.play()
-            isPreviewing = true
-            let duration = previewPlayer?.duration ?? 0
-            Task {
-                try? await Task.sleep(for: .seconds(duration + 0.3))
-                if isPreviewing { stopPreview() }
-            }
-        } catch { errorText = tr("audioFailed") }
-    }
-    private func stopPreview() {
-        previewPlayer?.stop(); previewPlayer = nil; isPreviewing = false
     }
     private func recognize() {
         guard let data = record.photo else { return }
@@ -952,7 +744,6 @@ struct DetailView: View {
             if let text = record.cardText, !text.isEmpty { Text(text).textSelection(.enabled) }
             if !record.notes.isEmpty { Text(record.notes).textSelection(.enabled) }
             Text(record.reminder ? trf("reminderAt", String(format: "%d:%02d", record.hour ?? 9, record.minute ?? 0)) : tr("noReminder"))
-            if record.reminder && record.reminderSoundFileName != nil { Text(tr("customSoundDetail")) }
             Button(tr("edit"), action: edit).font(.headline)
             Button(tr("delete"), role: .destructive, action: remove)
         }
